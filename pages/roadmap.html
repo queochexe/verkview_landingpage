@@ -1,0 +1,182 @@
+<!--
+  Roadmap — merged changelog + roadmap (see Obsidian: verkview-research/design/website.md §5.6).
+  Rules: Shipped items get a month; "Building now" and "Next" NEVER get dates.
+  Update ritual: move a card here as part of every release and bump "Last updated".
+  Content source of truth: kanban_project/docs/references/PROJECT_STATUS.md.
+  Keep pricing/Stripe work OFF this page while the pricing embargo stands.
+-->
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap — Verkview</title>
+    <meta name="description" content="What shipped in Verkview, what we're building now, and what's next. Updated with every release.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #d4d4d8;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-zinc-800/60 bg-[#09090b]/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 group">
+                <div class="w-6 h-6 bg-zinc-100 text-black rounded text-[10px] font-semibold flex items-center justify-center shadow-lg shadow-white/10 transition-transform group-hover:scale-105">V</div>
+                <span class="text-sm font-medium text-zinc-100 tracking-tight">Verkview</span>
+            </a>
+            <a href="/" class="text-xs text-zinc-400 hover:text-zinc-100 transition-colors">&larr; Back to home</a>
+        </div>
+    </nav>
+
+    <main class="flex-1 pt-32 pb-24">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Header -->
+            <div class="max-w-2xl mb-16">
+                <h1 class="text-3xl sm:text-4xl font-semibold text-zinc-100 tracking-tight">Where Verkview is going</h1>
+                <p class="text-zinc-400 mt-4 leading-relaxed">
+                    What shipped, what we're building now, and what's next.
+                    One person builds Verkview — the list moves every month.
+                </p>
+                <p class="text-sm text-zinc-500 mt-3">Last updated: July 10, 2026</p>
+            </div>
+
+            <!-- Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- BUILDING NOW (first in DOM = first on mobile) -->
+                <section class="md:order-2" aria-labelledby="col-now">
+                    <h2 id="col-now" class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> Building now
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5">
+                            <h3 class="text-sm font-medium text-zinc-100">Custom board stages</h3>
+                            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Rename, add, and reorder your board columns so they match the way you actually work.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-blue-500/20 bg-blue-500/5">
+                            <h3 class="text-sm font-medium text-zinc-100">Share a job with your customer</h3>
+                            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Send a read-only link so customers can see where their job stands — no account needed, revoke anytime.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SHIPPED -->
+                <section class="md:order-1" aria-labelledby="col-shipped">
+                    <h2 id="col-shipped" class="text-sm font-semibold text-green-500 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span> Shipped
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Working hours on the calendar</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Set your real hours per day — off-time is dimmed so your week reflects reality.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Jul 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Reminders before appointments</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">A push notification on your phone before every scheduled job. Never miss a call-out.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Jul 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Welcome tour for new users</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">A short getting-started guide so your first board is up in minutes.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Jul 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Voice quick-add</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Add a task by speaking — for when your hands are full.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Jun 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">English + Italiano</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">The whole app in both languages, switchable anytime.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Jun 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Google Calendar sync</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">See your existing appointments next to your jobs in one calendar.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">May 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">Calendar: month, week & day</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Plan by dragging jobs onto days, with each project in its own color.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Apr 2026</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+                            <h3 class="text-sm font-medium text-zinc-200">AI task planning — you decide</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Describe a job, get a draft task list. Accept, edit or reject each suggestion.</p>
+                            <span class="text-[10px] font-mono text-green-500/80 mt-2 block">Dec 2025</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NEXT -->
+                <section class="md:order-3" aria-labelledby="col-next">
+                    <h2 id="col-next" class="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full border border-zinc-600"></span> Next
+                    </h2>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl border border-zinc-800/70 bg-zinc-900/10">
+                            <h3 class="text-sm font-medium text-zinc-300">Team tasks</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Invite a helper or partner, assign jobs, and see who's doing what.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800/70 bg-zinc-900/10">
+                            <h3 class="text-sm font-medium text-zinc-300">Business dashboard</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">One screen with your week: open jobs, overdue work, and hours logged.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800/70 bg-zinc-900/10">
+                            <h3 class="text-sm font-medium text-zinc-300">Checklists inside jobs</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Break a job into steps and tick them off as you go.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-zinc-800/70 bg-zinc-900/10">
+                            <h3 class="text-sm font-medium text-zinc-300">Outlook & Apple Calendar</h3>
+                            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">Calendar sync beyond Google, whichever calendar you already use.</p>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-zinc-600 mt-4 leading-relaxed">
+                        No dates on purpose — things ship when they're ready, roughly in this order.
+                    </p>
+                </section>
+            </div>
+
+            <!-- Feedback strip -->
+            <div class="mt-20 p-8 rounded-2xl border border-zinc-800 bg-zinc-900/30 text-center">
+                <h2 class="text-lg font-medium text-zinc-100">Missing something you need every day?</h2>
+                <p class="text-sm text-zinc-400 mt-2 mb-5">Tell me what would make Verkview work for your trade — it genuinely shapes this list.</p>
+                <a href="mailto:info@verkview.eu?subject=Verkview%20roadmap%20idea" class="inline-block bg-zinc-100 hover:bg-white text-black text-sm font-medium py-2.5 px-5 rounded-lg transition-colors">
+                    Tell me what to build &rarr;
+                </a>
+            </div>
+
+            <!-- Final CTA -->
+            <div class="mt-16 text-center">
+                <h2 class="text-xl font-semibold text-zinc-100">Don't wait for the next feature.</h2>
+                <p class="text-sm text-zinc-400 mt-2 mb-5">The board, calendar and AI planning work today.</p>
+                <a href="/#register" class="inline-block bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium py-2.5 px-6 rounded-lg transition-colors">
+                    Join the waitlist
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center gap-4">
+            <span class="text-[10px] text-zinc-600">&copy; 2026 Verkview &ndash; Marco Simioni</span>
+            <a href="/roadmap" class="text-[10px] text-zinc-600 hover:text-zinc-400">Roadmap</a>
+            <a href="/privacy" class="text-[10px] text-zinc-600 hover:text-zinc-400">Privacy Policy</a>
+            <a href="/terms" class="text-[10px] text-zinc-600 hover:text-zinc-400">Terms of Service</a>
+        </div>
+    </footer>
+
+</body>
+</html>
