@@ -1,0 +1,707 @@
+<!--
+  NEW HOMEPAGE — implements website.md §5.1 (Obsidian: verkview-research/design/website.md)
+  Status: draft for review, deployed nowhere. Old homepage stays at index.html.
+  To go live: rename to index.html (keep old as index-old-dark.html or similar).
+
+  Deliberate decisions (see plan):
+  - Light theme, trade positioning, "Start free" primary CTA (plan Open Question 1:
+    if waitlist must stay gated, swap the two hero CTA hrefs for the waitlist form).
+  - No Tailwind: hand-written tokenized CSS (§4 visual system), ~zero render-blocking JS.
+  - Screenshots in images/ are REAL captures from the local app (demo@verkview.eu
+    account, seeded trade data). Re-capture per release with the CDP pipeline
+    script (scratchpad shots.mjs — move into this repo as tools/shots.mjs).
+  - TODO before production: self-host fonts (GDPR), cookie consent before SEA traffic.
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job planning app for solo tradespeople | Verkview</title>
+    <meta name="description" content="Every job, appointment and hour on one board — with AI that plans with you, not for you. Free for electricians, plumbers, carpenters and every one-person trade business. Works offline, EU-hosted.">
+    <link rel="canonical" href="https://verkview.eu/">
+
+    <!-- Open Graph / WhatsApp / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://verkview.eu/">
+    <meta property="og:title" content="Verkview — All your jobs. One clear plan.">
+    <meta property="og:description" content="The job planner for one-person trade businesses. AI that plans with you, not for you. Free to start, works offline, EU-hosted.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://verkview.eu/images/og-home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://verkview.eu/images/og-home.png">
+    <meta name="twitter:title" content="Verkview — All your jobs. One clear plan.">
+    <meta name="twitter:description" content="The job planner for one-person trade businesses. Free to start, works offline, EU-hosted.">
+
+    <!-- Fonts (TODO: self-host before production, §7.3) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Verkview",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://verkview.eu/",
+      "description": "Job planning app for solo tradespeople: kanban board, calendar with working hours, time tracking and human-in-the-loop AI planning. Works offline, EU-hosted.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "inLanguage": ["en", "it"],
+      "publisher": { "@type": "Organization", "name": "Verkview", "url": "https://verkview.eu/", "email": "info@verkview.eu" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Verkview really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. While Verkview is in early access, everything is free — no credit card, no trial clock. Paid plans will come later for bigger needs, and there will always be a free plan." } },
+        { "@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Verkview works offline — in the van, on the roof, in a basement with no signal. Your changes sync automatically when you're back online." } },
+        { "@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": { "@type": "Answer", "text": "On servers in the EU, under GDPR. Your job data is never sold or used to train AI models. See the Privacy Policy for the full picture." } },
+        { "@type": "Question", "name": "Does the AI do things on its own?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI drafts task lists when you describe a job — you accept, edit or reject every suggestion. Nothing is added to your board without you." } },
+        { "@type": "Question", "name": "Which trades is it for?", "acceptedAnswer": { "@type": "Answer", "text": "Any one-person or small trade business: electricians, plumbers, carpenters, painters, gardeners, cleaners and more. If you juggle several jobs at once, it fits." } },
+        { "@type": "Question", "name": "Can I move from paper or Trello?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and it takes minutes, not weeks. Create a project per customer or site, add your open jobs, and tomorrow is already clearer than the notepad." } }
+      ]
+    }
+    </script>
+
+    <!-- PostHog Analytics -->
+    <script defer>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId setPersonPropertiesForFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_s9JjgzMusUEmdaYV42zpX33V5C5iiSrYkG5ewuUZRJJN', {
+            api_host: 'https://eu.i.posthog.com',
+            cookie_domain: '.verkview.eu',
+            person_profiles: 'identified_only'
+        });
+    </script>
+
+    <style>
+        /* ================= TOKENS (website.md §4) ================= */
+        :root {
+            /* color */
+            --bg: #FAFAF8;
+            --surface: #FFFFFF;
+            --ink: #18181B;
+            --body: #3F3F46;
+            --muted: #71717A;
+            --faint: #A1A1AA;
+            --line: #E7E5E1;
+            --accent: #2563EB;
+            --accent-ink: #1D4ED8;
+            --accent-soft: #EFF4FE;
+            --marker: #BFDBFE;
+            --dark-bg: #0F1115;
+            --dark-ink: #F0F0EE;
+            --dark-body: #A6A6AD;
+            --dark-line: rgba(255,255,255,0.09);
+            --ok: #16A34A;
+            /* type */
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+            /* scale 1.25: 16 20 25 31 39 49 61 */
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.25rem;
+            --text-xl: 1.5625rem;
+            --text-2xl: clamp(1.55rem, 1.1rem + 2vw, 2.44rem);
+            --text-hero: clamp(2.1rem, 1.2rem + 4.2vw, 3.8rem);
+            /* space (8pt) */
+            --s-1: 8px;  --s-2: 16px; --s-3: 24px; --s-4: 32px;
+            --s-6: 48px; --s-8: 64px; --s-12: 96px; --s-16: 128px;
+            /* shape + motion */
+            --r-card: 12px;
+            --r-ctl: 8px;
+            --shadow-card: 0 1px 2px rgba(24,24,27,0.05), 0 8px 24px -12px rgba(24,24,27,0.12);
+            --shadow-pop: 0 2px 4px rgba(24,24,27,0.06), 0 24px 48px -16px rgba(24,24,27,0.18);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ================= BASE ================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--body);
+            font-size: var(--text-base);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: var(--font-display); color: var(--ink); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-3); }
+
+        /* marker highlight — the visual signature (§4) */
+        .mark {
+            position: relative; white-space: nowrap;
+        }
+        .mark::before {
+            content: ""; position: absolute; inset: 0.52em -0.12em -0.02em -0.12em;
+            background: var(--marker); z-index: -1;
+            transform: skew(-6deg) scaleX(var(--mark-x, 1));
+            transform-origin: left center;
+        }
+        @keyframes mark-in { from { --mark-x: 0 } }
+
+        /* section label */
+        .kicker {
+            display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.09em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: var(--s-2);
+        }
+
+        /* buttons share the control height scale */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            height: 48px; padding: 0 24px; border-radius: var(--r-ctl);
+            font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+            border: 1px solid transparent; cursor: pointer;
+            transition: transform 150ms var(--ease-out), background 150ms, border-color 150ms, box-shadow 150ms;
+        }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px rgba(37,99,235,0.55); }
+        .btn-primary:hover { background: var(--accent-ink); transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(37,99,235,0.55); }
+        .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+        .btn-secondary:hover { border-color: var(--faint); }
+        .btn:active { transform: scale(0.97); }
+        .btn .arr { display: inline-block; transition: transform 200ms var(--ease-out); }
+        .btn:hover .arr { transform: translateX(3px); }
+
+        /* scroll reveal */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* staggered child reveal (trust band, feature grid) */
+        .stagger > * { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+        .stagger.in > * { opacity: 1; transform: none; }
+        .stagger.in > *:nth-child(2)  { transition-delay: 60ms }
+        .stagger.in > *:nth-child(3)  { transition-delay: 120ms }
+        .stagger.in > *:nth-child(4)  { transition-delay: 180ms }
+        .stagger.in > *:nth-child(5)  { transition-delay: 240ms }
+        .stagger.in > *:nth-child(6)  { transition-delay: 300ms }
+        .stagger.in > *:nth-child(7)  { transition-delay: 360ms }
+        .stagger.in > *:nth-child(8)  { transition-delay: 420ms }
+        .stagger.in > *:nth-child(9)  { transition-delay: 480ms }
+        .stagger.in > *:nth-child(10) { transition-delay: 540ms }
+        .stagger.in > *:nth-child(11) { transition-delay: 600ms }
+        .stagger.in > *:nth-child(12) { transition-delay: 660ms }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+            html { scroll-behavior: auto; }
+            .reveal, .stagger > * { opacity: 1; transform: none; }
+        }
+
+        /* ================= NAV ================= */
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            background: color-mix(in srgb, var(--bg) 86%, transparent);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            transition: box-shadow 300ms var(--ease-out);
+        }
+        .nav.scrolled { box-shadow: 0 4px 16px -8px rgba(24,24,27,0.10); }
+        .nav-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; color: var(--ink); font-size: var(--text-base); }
+        .logo-mark {
+            width: 28px; height: 28px; border-radius: 7px; background: var(--ink); color: var(--bg);
+            display: grid; place-items: center; font-family: var(--font-display); font-size: 13px; font-weight: 700;
+        }
+        .nav-links { display: flex; align-items: center; gap: var(--s-4); }
+        .nav-links a:not(.btn) { font-size: var(--text-sm); color: var(--body); text-decoration: none; }
+        .nav-links a:not(.btn):hover { color: var(--ink); }
+        .nav .btn { height: 40px; padding: 0 18px; }
+        @media (max-width: 720px) { .nav-links a.nav-plain { display: none; } }
+
+        /* ================= HERO ================= */
+        .hero { padding: clamp(56px, 9vw, 112px) 0 0; text-align: center; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.8125rem; font-weight: 500; color: var(--body);
+            border: 1px solid var(--line); background: var(--surface);
+            border-radius: 999px; padding: 6px 14px; margin-bottom: var(--s-3);
+        }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+        .hero h1 { font-size: var(--text-hero); max-width: 17ch; margin: 0 auto var(--s-3); }
+        .hero h1 .mark::before { animation: mark-in 700ms var(--ease-out) 500ms backwards; }
+        .hero-sub { max-width: 56ch; margin: 0 auto var(--s-4); font-size: var(--text-lg); line-height: 1.55; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s-2); justify-content: center; }
+        .hero-note { margin-top: var(--s-2); font-size: 0.8125rem; color: var(--muted); }
+        .hero-note span + span::before { content: "·"; margin: 0 8px; color: var(--faint); }
+
+        /* staggered entrance */
+        .rise { animation: rise 700ms var(--ease-out) backwards; }
+        @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+        .d1 { animation-delay: 80ms } .d2 { animation-delay: 180ms } .d3 { animation-delay: 280ms }
+        .d4 { animation-delay: 380ms } .d5 { animation-delay: 520ms }
+
+        /* hero product pair */
+        .hero-shot { position: relative; margin-top: clamp(40px, 6vw, 72px); display: flex; justify-content: center; align-items: flex-end; gap: var(--s-3); }
+        .hero-fade { position: relative; }
+        .hero-fade::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+            background: linear-gradient(to top, var(--bg), transparent); pointer-events: none;
+        }
+
+        /* ---- product screenshot frames (real captures from the app, see plan §10 pipeline) ---- */
+        .app { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-pop); overflow: hidden; text-align: left; }
+        .app-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #FCFCFB; }
+        .app-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+        .app-bar em { font-style: normal; font-size: 10px; color: var(--faint); margin-left: 8px; }
+        .shot { display: block; width: 100%; height: auto; }
+
+        .cal { width: min(680px, 100%); }
+
+        /* phone frame */
+        .phone {
+            width: 210px; flex: none; border-radius: 26px; border: 1px solid var(--line);
+            background: var(--surface); box-shadow: var(--shadow-pop); padding: 10px 10px 12px; overflow: hidden;
+        }
+        .phone-notch { width: 64px; height: 5px; border-radius: 999px; background: var(--line); margin: 2px auto 10px; }
+        .phone .shot { border-radius: 14px; border: 1px solid var(--line); }
+        @media (max-width: 860px) {
+            .hero-shot .cal { display: none; }           /* phone-first on mobile (§5.2) */
+            .phone { width: min(260px, 70vw); }
+        }
+
+        /* ================= TRUST BAND ================= */
+        .trust { border-block: 1px solid var(--line); background: var(--surface); margin-top: -1px; }
+        .trust-in { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2) var(--s-6); padding: var(--s-3) 0; }
+        .trust-item { display: flex; align-items: center; gap: 9px; font-size: var(--text-sm); font-weight: 500; color: var(--body); }
+        .trust-item svg { width: 17px; height: 17px; stroke: var(--accent); flex: none; }
+
+        /* ================= FEATURE STORIES ================= */
+        .story { padding: var(--s-12) 0; }
+        .story-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+        .story-in.flip > .story-copy { order: 2; }
+        .story h2 { font-size: var(--text-2xl); margin-bottom: var(--s-2); max-width: 18ch; }
+        .story p { max-width: 44ch; margin-bottom: var(--s-3); }
+        .ticks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: var(--text-sm); color: var(--body); }
+        .ticks li { display: flex; align-items: center; gap: 7px; }
+        .ticks svg { width: 15px; height: 15px; stroke: var(--ok); flex: none; }
+        .soon { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; text-decoration: none; }
+        .soon:hover { background: #E0EAFD; }
+        @media (max-width: 860px) {
+            .story { padding: var(--s-8) 0; }
+            .story-in { grid-template-columns: 1fr; }
+            .story-in.flip > .story-copy { order: 0; }   /* text first, always (§5.2) */
+        }
+
+        /* AI story */
+        .story-ai { background: var(--surface); border-block: 1px solid var(--line); }
+        .ai-card { max-width: 420px; margin-inline: auto; }
+        .ai-quote { text-align: center; font-size: var(--text-sm); color: var(--muted); margin-top: var(--s-2); font-style: italic; }
+
+        /* ================= FEATURE GRID ================= */
+        .gridsec { padding: var(--s-12) 0; }
+        .gridsec header { max-width: 52ch; margin-bottom: var(--s-6); }
+        .gridsec h2 { font-size: var(--text-2xl); margin-bottom: var(--s-2); }
+        .fgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
+        .fcell { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-card); padding: var(--s-2); }
+        .fcell h3 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .fcell p { font-size: 0.8125rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+        @media (max-width: 960px) { .fgrid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 520px) { .fgrid { grid-template-columns: 1fr; } }
+
+        /* ================= FOUNDER (dark) ================= */
+        .founder { background: var(--dark-bg); color: var(--dark-body); padding: var(--s-12) 0; }
+        .founder-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+        .founder h2 { color: var(--dark-ink); font-size: var(--text-2xl); margin-bottom: var(--s-3); max-width: 20ch; }
+        .founder p { max-width: 54ch; margin-bottom: var(--s-2); }
+        .founder-sig { margin-top: var(--s-3); font-size: var(--text-sm); color: var(--dark-ink); font-weight: 500; }
+        .founder-sig small { display: block; color: var(--dark-body); font-weight: 400; }
+        .founder-aside { border: 1px solid var(--dark-line); border-radius: var(--r-card); padding: var(--s-3); }
+        .founder-aside h3 { color: var(--dark-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; margin-bottom: var(--s-2); }
+        .founder-aside ul { list-style: none; font-size: var(--text-sm); display: grid; gap: 10px; }
+        .founder-aside li { display: flex; gap: 9px; align-items: baseline; }
+        .founder-aside li::before { content: "→"; color: var(--accent); flex: none; }
+        .founder-aside a { color: var(--dark-ink); }
+        @media (max-width: 860px) { .founder-in { grid-template-columns: 1fr; } }
+
+        /* ================= FAQ ================= */
+        .faq { padding: var(--s-12) 0; }
+        .faq-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+        .faq h2 { font-size: var(--text-2xl); }
+        .faq h2 em { font-style: normal; color: var(--accent); }
+        .faq details { border-bottom: 1px solid var(--line); }
+        .faq summary {
+            list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            gap: var(--s-2); padding: var(--s-2) 2px; font-weight: 600; color: var(--ink); font-size: var(--text-base);
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary { transition: color 200ms var(--ease-out); }
+        .faq summary:hover { color: var(--accent-ink); }
+        .faq summary::after { content: "+"; font-family: var(--font-display); font-size: 1.3rem; color: var(--faint); transition: transform 250ms var(--ease-out); flex: none; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms var(--ease-out); }
+        .faq details[open] .a { grid-template-rows: 1fr; }
+        .faq .a > div { overflow: hidden; }
+        .faq .a p { padding: 0 2px var(--s-2); font-size: var(--text-sm); max-width: 60ch; opacity: 0; transition: opacity 250ms var(--ease-out); }
+        .faq details[open] .a p { opacity: 1; transition-delay: 100ms; }
+        @media (max-width: 860px) { .faq-in { grid-template-columns: 1fr; } }
+
+        /* ================= FINAL CTA ================= */
+        .cta { padding: 0 0 var(--s-12); }
+        .cta-band {
+            background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #3B82F6 100%);
+            border-radius: 20px; padding: clamp(48px, 7vw, 88px) var(--s-3); text-align: center; color: #fff;
+        }
+        .cta-band h2 { color: #fff; font-size: var(--text-2xl); max-width: 22ch; margin: 0 auto var(--s-2); }
+        .cta-band > p { color: #DBEAFE; margin-bottom: var(--s-4); font-size: var(--text-lg); }
+        .cta-band .btn-primary { background: #fff; color: var(--accent-ink); box-shadow: none; }
+        .cta-band .btn-primary:hover { background: #EFF6FF; }
+        .cta-band .btn-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
+        .cta-band .btn-secondary:hover { border-color: #fff; }
+        .cta-ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: var(--s-3); font-size: 0.8125rem; color: #BFDBFE; }
+
+        /* ================= FOOTER ================= */
+        .footer { border-top: 1px solid var(--line); background: var(--surface); padding: var(--s-6) 0 var(--s-4); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--s-4); margin-bottom: var(--s-6); }
+        .footer h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-2); }
+        .footer ul { list-style: none; display: grid; gap: 9px; font-size: var(--text-sm); }
+        .footer ul a { text-decoration: none; color: var(--body); }
+        .footer ul a:hover { color: var(--ink); }
+        .footer-brand p { font-size: var(--text-sm); color: var(--muted); max-width: 26ch; margin-top: var(--s-2); }
+        .footer-legal { border-top: 1px solid var(--line); padding-top: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); font-size: 0.75rem; color: var(--faint); }
+        .footer-legal a { color: var(--faint); text-decoration: none; }
+        .footer-legal a:hover { color: var(--body); }
+        @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+        <div class="wrap nav-in">
+            <a href="/" class="logo"><span class="logo-mark">V</span>Verkview</a>
+            <nav class="nav-links" aria-label="Main">
+                <a class="nav-plain" href="#features">Features</a>
+                <a class="nav-plain" href="#ai">How the AI works</a>
+                <a class="nav-plain" href="/roadmap">Roadmap</a>
+                <a class="nav-plain" href="https://app.verkview.eu/login">Log in</a>
+                <a class="btn btn-primary" href="https://app.verkview.eu/register" data-cta="nav">Start free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="hero">
+            <div class="wrap">
+                <p class="badge rise d1"><span class="dot"></span>Built in Europe for solo trades</p>
+                <h1 class="rise d2">All your jobs. One clear <span class="mark">plan</span>.</h1>
+                <p class="hero-sub rise d3">
+                    Verkview puts every job, appointment and hour on one board — with AI that
+                    plans <strong>with</strong> you, not for you. For electricians, plumbers,
+                    carpenters and every one-person trade business.
+                </p>
+                <div class="hero-ctas rise d4">
+                    <a class="btn btn-primary" href="https://app.verkview.eu/register" data-cta="hero">Start free <span class="arr">→</span></a>
+                    <a class="btn btn-secondary" href="#features" data-cta="hero-tour">See how it works</a>
+                </div>
+                <p class="hero-note rise d4">
+                    <span>Free in early access</span><span>No credit card</span><span>Works offline</span><span>EU-hosted (GDPR)</span>
+                </p>
+
+                <div class="hero-shot rise d5">
+                    <div class="app cal hero-fade">
+                        <div class="app-bar"><i></i><i></i><i></i><em>app.verkview.eu</em></div>
+                        <img class="shot" src="images/calendar-week.png" width="1760" height="1000" fetchpriority="high"
+                             alt="Verkview calendar week view showing a tradesperson's week: bathroom tiling, rewiring and a site survey, scheduled inside working hours">
+                    </div>
+                    <div class="phone">
+                        <div class="phone-notch"></div>
+                        <img class="shot" src="images/phone-month.png" width="780" height="1688"
+                             alt="Verkview month calendar on a phone with jobs in project colors and voice quick-add button">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TRUST BAND ================= -->
+        <section class="trust" aria-label="Why you can trust Verkview">
+            <div class="wrap trust-in stagger">
+                <p class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>EU-hosted &amp; GDPR-compliant</p>
+                <p class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Works offline, syncs later</p>
+                <p class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>English + Italiano</p>
+                <p class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free while in early access</p>
+            </div>
+        </section>
+
+        <!-- ================= STORY 1: BOARD ================= -->
+        <section class="story" id="features">
+            <div class="wrap story-in">
+                <div class="story-copy reveal">
+                    <span class="kicker">The board</span>
+                    <h2>Every job, at a glance.</h2>
+                    <p>
+                        Backlog, to do, in progress, done. Each customer or site is a project
+                        with its own color, and you drag jobs forward as the day moves. No more
+                        mental juggling at a red light.
+                    </p>
+                    <ul class="ticks">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Multiple projects</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Priorities &amp; due dates</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>PDF export</li>
+                        <li><a class="soon" href="/roadmap">Custom stages — coming soon</a></li>
+                    </ul>
+                </div>
+                <div class="app reveal">
+                    <div class="app-bar"><i></i><i></i><i></i><em>Board — all projects</em></div>
+                    <img class="shot" src="images/board.png" width="1760" height="1000" loading="lazy"
+                         alt="Verkview kanban board with a tradesperson's jobs in Backlog, To Do, In Progress, Review and Done — one task has a running timer at 2 hours 55 minutes">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STORY 2: CALENDAR ================= -->
+        <section class="story" style="padding-top:0">
+            <div class="wrap story-in flip">
+                <div class="story-copy reveal">
+                    <span class="kicker">The calendar</span>
+                    <h2>Tomorrow, sorted tonight.</h2>
+                    <p>
+                        Month, week and day views built around your real working hours — not
+                        office hours. Your Google Calendar appointments sit next to your jobs,
+                        and a reminder hits your phone before every one.
+                    </p>
+                    <ul class="ticks">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Working hours per day</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Google Calendar sync</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reminders before appointments</li>
+                    </ul>
+                </div>
+                <div class="app reveal">
+                    <div class="app-bar"><i></i><i></i><i></i><em>Calendar — July</em></div>
+                    <img class="shot" src="images/calendar-month.png" width="1760" height="1000" loading="lazy"
+                         alt="Verkview calendar month view: each customer's jobs shown as chips in their project color, finished work struck through">
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STORY 3: AI ================= -->
+        <section class="story story-ai" id="ai">
+            <div class="wrap story-in">
+                <div class="story-copy reveal">
+                    <span class="kicker">AI planning</span>
+                    <h2>AI that suggests. <span class="mark">You</span> decide.</h2>
+                    <p>
+                        Describe the job — “renovate the Rossi bathroom” — and Verkview drafts
+                        the task list. You accept, edit or reject each suggestion. Nothing lands
+                        on your board without you.
+                    </p>
+                    <p style="font-weight:600; color:var(--ink)">No autopilot. No surprises.</p>
+                </div>
+                <div class="reveal">
+                    <div class="app ai-card">
+                        <img class="shot" src="images/ai-panel.png" width="546" height="1092" loading="lazy"
+                             alt="Verkview AI assistant: you typed 'renovate the Rossi bathroom' and it drafted tasks — one already applied, the next waiting for your Accept, Edit or Reject">
+                    </div>
+                    <p class="ai-quote">Your trade knowledge stays in charge — the AI just saves you the typing.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STORY 4: MOBILE / OFFLINE ================= -->
+        <section class="story">
+            <div class="wrap story-in flip">
+                <div class="story-copy reveal">
+                    <span class="kicker">In the field</span>
+                    <h2>In the van. On the roof. In the basement with no signal.</h2>
+                    <p>
+                        Verkview works offline and syncs when you're back in coverage. Hands
+                        full? Add a task by voice and keep working — it's on the board when
+                        you get to the van.
+                    </p>
+                    <ul class="ticks">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Full offline mode</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Voice quick-add</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Installs like an app</li>
+                    </ul>
+                </div>
+                <div class="reveal" style="display:flex; justify-content:center">
+                    <div class="phone">
+                        <div class="phone-notch"></div>
+                        <img class="shot" src="images/phone-board.png" width="780" height="1688" loading="lazy"
+                             alt="Verkview board on a phone: swipe between job stages, with voice quick-add and new-task buttons within thumb's reach">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FEATURE GRID ================= -->
+        <section class="gridsec" style="padding-top:0">
+            <div class="wrap">
+                <header class="reveal">
+                    <span class="kicker">And the rest</span>
+                    <h2>Small tools that add up to calm evenings.</h2>
+                </header>
+                <div class="fgrid stagger">
+                    <div class="fcell"><h3>Time tracking</h3><p>One tap on any task. Know where the hours really went.</p></div>
+                    <div class="fcell"><h3>Reminders</h3><p>A push on your phone before every appointment.</p></div>
+                    <div class="fcell"><h3>Voice input</h3><p>Speak a task while your hands are full.</p></div>
+                    <div class="fcell"><h3>PDF export</h3><p>A clean job list to print or send.</p></div>
+                    <div class="fcell"><h3>Google Calendar</h3><p>Your existing appointments, same screen.</p></div>
+                    <div class="fcell"><h3>Works offline</h3><p>No signal needed. Syncs when you're back.</p></div>
+                    <div class="fcell"><h3>English + Italiano</h3><p>The whole app, both languages.</p></div>
+                    <div class="fcell"><h3>Dark mode</h3><p>Easy on the eyes at 21:00.</p></div>
+                    <div class="fcell"><h3>Share with customers <a class="soon" href="/roadmap">soon</a></h3><p>A read-only link to a job's progress.</p></div>
+                    <div class="fcell"><h3>Team tasks <a class="soon" href="/roadmap">soon</a></h3><p>Invite a helper, assign jobs.</p></div>
+                    <div class="fcell"><h3>Business dashboard <a class="soon" href="/roadmap">soon</a></h3><p>Your week's numbers on one screen.</p></div>
+                    <div class="fcell"><h3>Custom stages <a class="soon" href="/roadmap">soon</a></h3><p>Name your board columns your way.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOUNDER ================= -->
+        <section class="founder">
+            <div class="wrap founder-in">
+                <div class="reveal">
+                    <span class="kicker">Who's behind this</span>
+                    <h2>Built by one person, for one-person businesses.</h2>
+                    <p>
+                        I'm building Verkview alone — which means no sales calls, no bloat, and
+                        every feature exists because someone who runs their own jobs asked for it.
+                    </p>
+                    <p>
+                        It also means I'd rather show you an honest roadmap than a fake “trusted
+                        by 10,000 companies” wall. If Verkview saves you one forgotten
+                        appointment, tell me. If it doesn't, tell me louder.
+                    </p>
+                    <p class="founder-sig">Marco Simioni<small>Founder, Verkview — Berlin</small></p>
+                </div>
+                <aside class="founder-aside reveal">
+                    <h3>Honest by default</h3>
+                    <ul>
+                        <li><a href="/roadmap">A public roadmap</a> that moves every month</li>
+                        <li>Free while in early access — no card, no tricks</li>
+                        <li>Your data stays in the EU, never sold</li>
+                        <li>Email me directly: <a href="mailto:info@verkview.eu">info@verkview.eu</a></li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section class="faq" id="faq">
+            <div class="wrap faq-in">
+                <div class="reveal">
+                    <h2>Got questions?<br><em>We've got answers.</em></h2>
+                </div>
+                <div class="reveal">
+                    <details>
+                        <summary>Is Verkview really free?</summary>
+                        <div class="a"><div><p>Yes. While Verkview is in early access, everything is free — no credit card, no trial clock. Paid plans will come later for bigger needs, and there will always be a free plan.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Does it work without internet?</summary>
+                        <div class="a"><div><p>Yes. Verkview works offline — in the van, on the roof, in a basement with no signal. Your changes sync automatically when you're back online.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Where is my data stored?</summary>
+                        <div class="a"><div><p>On servers in the EU, under GDPR. Your job data is never sold or used to train AI models. See the <a href="/privacy">Privacy Policy</a> for the full picture.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Does the AI do things on its own?</summary>
+                        <div class="a"><div><p>No. The AI drafts task lists when you describe a job — you accept, edit or reject every suggestion. Nothing is added to your board without you.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Which trades is it for?</summary>
+                        <div class="a"><div><p>Any one-person or small trade business: electricians, plumbers, carpenters, painters, gardeners, cleaners and more. If you juggle several jobs at once, it fits.</p></div></div>
+                    </details>
+                    <details>
+                        <summary>Can I move from paper or Trello?</summary>
+                        <div class="a"><div><p>Yes, and it takes minutes, not weeks. Create a project per customer or site, add your open jobs, and tomorrow is already clearer than the notepad.</p></div></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FINAL CTA ================= -->
+        <section class="cta">
+            <div class="wrap">
+                <div class="cta-band reveal">
+                    <h2>Stop carrying every job in your head.</h2>
+                    <p>Start tonight — it's free.</p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary" href="https://app.verkview.eu/register" data-cta="band">Start free <span class="arr">→</span></a>
+                        <a class="btn btn-secondary" href="#features" data-cta="band-tour">See how it works</a>
+                    </div>
+                    <div class="cta-ticks">
+                        <span>✓ No credit card</span><span>✓ 2-minute setup</span><span>✓ Works on your phone</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo"><span class="logo-mark">V</span>Verkview</a>
+                    <p>The job planner for one-person trade businesses.</p>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Job board</a></li>
+                        <li><a href="#ai">AI planning</a></li>
+                        <li><a href="https://app.verkview.eu/login">Log in</a></li>
+                        <li><a href="https://app.verkview.eu/register">Start free</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/roadmap">Roadmap</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="mailto:info@verkview.eu">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                        <li><a href="/terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <span>© 2026 Verkview – Marco Simioni · Made in the EU 🇪🇺</span>
+            </div>
+        </div>
+    </footer>
+
+    <script defer>
+        // Scroll reveals (no-op under prefers-reduced-motion: CSS forces visible)
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+
+        // Nav shadow once the page scrolls
+        const nav = document.querySelector('.nav');
+        addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+        // CTA click analytics (§9)
+        document.querySelectorAll('[data-cta]').forEach(el => {
+            el.addEventListener('click', () => {
+                window.posthog?.capture('cta_click', { location: el.dataset.cta, page: 'home-new' });
+            });
+        });
+        document.querySelectorAll('.faq details').forEach(d => {
+            d.addEventListener('toggle', () => {
+                if (d.open) window.posthog?.capture('faq_open', { question: d.querySelector('summary')?.textContent?.trim() });
+            });
+        });
+    </script>
+</body>
+</html>
